@@ -216,11 +216,11 @@ def tag_ezs(d: _Doc) -> None:
     d.set_cell(row_cells(r[2])[1], "{{vat_amount}}")
     d.set_cell(row_cells(r[3])[1], "{{total_payable}}")
     d.replace_dots(d.para("(Bằng chữ:", after=d.para("Tương đương với kết quả đó")), "{{total_payable_words}}")
-    d.replace(d.para("Biên bản nghiệm thu số"), "XX.202X/BBNT-BRAND-OM-FB-XX.XX", "{{bbnt_number}}")
+    d.replace(d.para("Biên bản nghiệm thu số"), "XX.202X/BBNT-BRAND-EZS-FB-XX.XX", "{{bbnt_number}}")
     pay = d.para("Số tiền Bên A sẽ thanh toán thêm cho Bên B")
     d.replace(pay, "XXX ", "{{total_payable}} ")
     d.replace(pay, "….", "{{total_payable_words}}")
-    _signature(d, title="xxxxxxxx")
+    _signature(d, title=None)          # template 01/12/2026 (anh Hiếu ký) bỏ dòng chức vụ dưới chữ ký
 
 
 def tag_sassy(d: _Doc) -> None:
