@@ -259,8 +259,8 @@ def test_party_b_and_terms_identical_to_source(kind):
     kept = [t for t in src if not placeholder.search(t)]
     for t in kept:
         assert t in tagged, t
-    assert tagged.count("BÊN B: " + ("CÔNG TY CỔ PHẦN THƯƠNG MẠI DỊCH VỤ EZS" if kind == "ezs" else
-                                      "HỘ KINH DOANH SASSY")) == 1
+    party_b = "CÔNG TY CỔ PHẦN THƯƠNG MẠI DỊCH VỤ EZS" if kind == "ezs" else "HỘ KINH DOANH SASSY"
+    assert [" ".join(t.split()) for t in tagged].count("BÊN B: " + party_b) == 1     # template 01/12 có 2 dấu cách
 
 
 def test_tagger_is_reproducible(kind):
